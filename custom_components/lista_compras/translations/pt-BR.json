@@ -1,0 +1,197 @@
+{
+  "title": "Lista de compras",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Conectar ao app",
+        "description": "A chave está em `CHAVE_INTEGRACAO`, no arquivo `.env` do app.",
+        "data": {
+          "url": "Endereço do app",
+          "chave": "Chave da integração"
+        },
+        "data_description": {
+          "url": "Como o Home Assistant alcança o app. O endereço padrão vale quando os dois estão no mesmo servidor.",
+          "chave": "Fica guardada só no Home Assistant e não aparece nos painéis."
+        }
+      },
+      "avisos": {
+        "title": "Ligar os avisos do app",
+        "description": "Para as mudanças aparecerem na hora, copie esta linha para o arquivo `.env` do app e reinicie-o:\n\n`AVISO_URL={aviso_url}`\n\nO endereço é um segredo: quem o conhece consegue chamar o Home Assistant pela rede da casa. Sem ele, a integração funciona, mas só confere mudanças a cada 5 minutos."
+      },
+      "reconfigure": {
+        "title": "Alterar a conexão",
+        "description": "Para as mudanças aparecerem na hora, copie esta linha para o arquivo `.env` do app e reinicie-o:\n\n`AVISO_URL={aviso_url}`\n\nO endereço é um segredo: quem o conhece consegue chamar o Home Assistant pela rede da casa. Sem ele, a integração funciona, mas só confere mudanças a cada 5 minutos.",
+        "data": {
+          "url": "Endereço do app",
+          "chave": "Chave da integração"
+        },
+        "data_description": {
+          "chave": "Deixe vazio para manter a atual."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Informar a chave nova",
+        "description": "O app recusou a chave atual.",
+        "data": {
+          "chave": "Chave da integração"
+        }
+      }
+    },
+    "error": {
+      "chave_invalida": "O app recusou esta chave.",
+      "integracao_desligada": "A integração está desligada no app. Defina CHAVE_INTEGRACAO.",
+      "resposta_inesperada": "Este endereço respondeu, mas não parece ser o app.",
+      "sem_conexao": "O app não respondeu neste endereço.",
+      "unknown": "Erro inesperado. Veja o log."
+    },
+    "abort": {
+      "reconfigure_successful": "Conexão alterada.",
+      "reauth_successful": "Chave alterada.",
+      "single_instance_allowed": "A lista de compras já está configurada."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "gasto_mes": {
+        "name": "Gasto do mês"
+      },
+      "gasto_mes_anterior": {
+        "name": "Gasto do mês anterior"
+      },
+      "gasto_mercado": {
+        "name": "Gasto do mês em {mercado}"
+      },
+      "ultima_compra": {
+        "name": "Última compra"
+      },
+      "ultimo_aviso": {
+        "name": "Último aviso do app"
+      }
+    }
+  },
+  "exceptions": {
+    "descricao_invalida": {
+      "message": "Escreva a descrição como \"2 kg\" ou \"2 kg · Marca\". Unidades: un, kg, L, pct, cx, dz."
+    },
+    "desmarque_antes": {
+      "message": "Desmarque o item antes de alterar."
+    },
+    "nao_configurada": {
+      "message": "A integração Lista de compras não está pronta."
+    },
+    "lista_invalida": {
+      "message": "{lista} não é uma lista aberta do app."
+    },
+    "sem_lista": {
+      "message": "Não há lista aberta. Crie uma primeiro."
+    }
+  },
+  "services": {
+    "adicionar_item": {
+      "name": "Adicionar item",
+      "description": "Adiciona um produto a uma lista de compras.",
+      "fields": {
+        "lista": {
+          "name": "Lista",
+          "description": "Sem informar, usa a lista aberta mais nova."
+        },
+        "produto": {
+          "name": "Produto",
+          "description": "Nome do produto."
+        },
+        "quantidade": {
+          "name": "Quantidade",
+          "description": "Quanto comprar. Sem informar, 1."
+        },
+        "unidade": {
+          "name": "Unidade",
+          "description": "Sem informar, usa a do cadastro do produto."
+        },
+        "marca": {
+          "name": "Marca",
+          "description": "Marca preferida, se houver."
+        }
+      }
+    },
+    "alterar_item": {
+      "name": "Alterar item",
+      "description": "Altera um item pendente. Só muda os campos informados.",
+      "fields": {
+        "lista": {
+          "name": "Lista",
+          "description": "Lista do item."
+        },
+        "item": {
+          "name": "Item",
+          "description": "Identificador (uid) do item, como em todo.get_items."
+        },
+        "produto": {
+          "name": "Produto",
+          "description": "Nome novo."
+        },
+        "quantidade": {
+          "name": "Quantidade",
+          "description": "Quanto comprar. Sem informar, 1."
+        },
+        "unidade": {
+          "name": "Unidade",
+          "description": "Sem informar, usa a do cadastro do produto."
+        },
+        "marca": {
+          "name": "Marca",
+          "description": "Marca preferida, se houver."
+        }
+      }
+    },
+    "criar_lista": {
+      "name": "Criar lista",
+      "description": "Cria uma lista de compras vazia.",
+      "fields": {
+        "nome": {
+          "name": "Nome",
+          "description": "Nome da lista."
+        }
+      }
+    },
+    "consultar_compras": {
+      "name": "Consultar compras",
+      "description": "Devolve o que foi comprado em um período, item por item.",
+      "fields": {
+        "de": {
+          "name": "De",
+          "description": "Primeiro dia. Sem informar, o dia 1º do mês."
+        },
+        "ate": {
+          "name": "Até",
+          "description": "Último dia. Sem informar, hoje."
+        },
+        "mercado": {
+          "name": "Mercado",
+          "description": "Só deste mercado."
+        },
+        "produto": {
+          "name": "Produto",
+          "description": "Só deste produto."
+        },
+        "limite": {
+          "name": "Limite",
+          "description": "Itens por página."
+        },
+        "pagina": {
+          "name": "Página",
+          "description": "Página da resposta."
+        }
+      }
+    },
+    "consultar_gastos": {
+      "name": "Consultar gastos",
+      "description": "Devolve os totais de um mês por mercado, categoria e produto.",
+      "fields": {
+        "mes": {
+          "name": "Mês",
+          "description": "No formato AAAA-MM. Sem informar, o mês atual."
+        }
+      }
+    }
+  }
+}

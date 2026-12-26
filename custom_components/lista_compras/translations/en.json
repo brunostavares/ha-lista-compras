@@ -1,0 +1,197 @@
+{
+  "title": "Shopping list (Lista de compras)",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to the app",
+        "description": "The key is `CHAVE_INTEGRACAO` in the app's `.env` file.",
+        "data": {
+          "url": "App address",
+          "chave": "Integration key"
+        },
+        "data_description": {
+          "url": "How Home Assistant reaches the app. The default works when both run on the same server.",
+          "chave": "Stored only in Home Assistant and never sent to dashboards."
+        }
+      },
+      "avisos": {
+        "title": "Turn on app notifications",
+        "description": "To see changes right away, copy this line into the app's `.env` file and restart it:\n\n`AVISO_URL={aviso_url}`\n\nThe address is a secret: anyone who knows it can call Home Assistant from the local network. Without it the integration still works, but only checks for changes every 5 minutes."
+      },
+      "reconfigure": {
+        "title": "Change the connection",
+        "description": "To see changes right away, copy this line into the app's `.env` file and restart it:\n\n`AVISO_URL={aviso_url}`\n\nThe address is a secret: anyone who knows it can call Home Assistant from the local network. Without it the integration still works, but only checks for changes every 5 minutes.",
+        "data": {
+          "url": "App address",
+          "chave": "Integration key"
+        },
+        "data_description": {
+          "chave": "Leave empty to keep the current one."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Enter the new key",
+        "description": "The app rejected the current key.",
+        "data": {
+          "chave": "Integration key"
+        }
+      }
+    },
+    "error": {
+      "chave_invalida": "The app rejected this key.",
+      "integracao_desligada": "The integration is turned off in the app. Set CHAVE_INTEGRACAO.",
+      "resposta_inesperada": "This address replied, but it does not look like the app.",
+      "sem_conexao": "The app did not reply at this address.",
+      "unknown": "Unexpected error. Check the log."
+    },
+    "abort": {
+      "reconfigure_successful": "Connection updated.",
+      "reauth_successful": "Key updated.",
+      "single_instance_allowed": "Already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "gasto_mes": {
+        "name": "Spent this month"
+      },
+      "gasto_mes_anterior": {
+        "name": "Spent last month"
+      },
+      "gasto_mercado": {
+        "name": "Spent this month at {mercado}"
+      },
+      "ultima_compra": {
+        "name": "Last purchase"
+      },
+      "ultimo_aviso": {
+        "name": "Last app notification"
+      }
+    }
+  },
+  "exceptions": {
+    "descricao_invalida": {
+      "message": "Write the description as \"2 kg\" or \"2 kg · Brand\". Units: un, kg, L, pct, cx, dz."
+    },
+    "desmarque_antes": {
+      "message": "Uncheck the item before changing it."
+    },
+    "nao_configurada": {
+      "message": "The Lista de compras integration is not ready."
+    },
+    "lista_invalida": {
+      "message": "{lista} is not an open list in the app."
+    },
+    "sem_lista": {
+      "message": "There is no open list. Create one first."
+    }
+  },
+  "services": {
+    "adicionar_item": {
+      "name": "Add item",
+      "description": "Adds a product to a shopping list.",
+      "fields": {
+        "lista": {
+          "name": "List",
+          "description": "Defaults to the newest open list."
+        },
+        "produto": {
+          "name": "Product",
+          "description": "Product name."
+        },
+        "quantidade": {
+          "name": "Quantity",
+          "description": "How much to buy. Defaults to 1."
+        },
+        "unidade": {
+          "name": "Unit",
+          "description": "Defaults to the product's own unit."
+        },
+        "marca": {
+          "name": "Brand",
+          "description": "Preferred brand, if any."
+        }
+      }
+    },
+    "alterar_item": {
+      "name": "Change item",
+      "description": "Changes a pending item. Only the given fields change.",
+      "fields": {
+        "lista": {
+          "name": "List",
+          "description": "The item's list."
+        },
+        "item": {
+          "name": "Item",
+          "description": "The item's uid, as in todo.get_items."
+        },
+        "produto": {
+          "name": "Product",
+          "description": "New name."
+        },
+        "quantidade": {
+          "name": "Quantity",
+          "description": "How much to buy. Defaults to 1."
+        },
+        "unidade": {
+          "name": "Unit",
+          "description": "Defaults to the product's own unit."
+        },
+        "marca": {
+          "name": "Brand",
+          "description": "Preferred brand, if any."
+        }
+      }
+    },
+    "criar_lista": {
+      "name": "Create list",
+      "description": "Creates an empty shopping list.",
+      "fields": {
+        "nome": {
+          "name": "Name",
+          "description": "List name."
+        }
+      }
+    },
+    "consultar_compras": {
+      "name": "Get purchases",
+      "description": "Returns what was bought in a period, item by item.",
+      "fields": {
+        "de": {
+          "name": "From",
+          "description": "First day. Defaults to the 1st of the month."
+        },
+        "ate": {
+          "name": "To",
+          "description": "Last day. Defaults to today."
+        },
+        "mercado": {
+          "name": "Store",
+          "description": "Only this store."
+        },
+        "produto": {
+          "name": "Product",
+          "description": "Only this product."
+        },
+        "limite": {
+          "name": "Limit",
+          "description": "Items per page."
+        },
+        "pagina": {
+          "name": "Page",
+          "description": "Page number."
+        }
+      }
+    },
+    "consultar_gastos": {
+      "name": "Get spending",
+      "description": "Returns a month's totals by store, category and product.",
+      "fields": {
+        "mes": {
+          "name": "Month",
+          "description": "As YYYY-MM. Defaults to the current month."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+adicionar_item:
+  fields:
+    lista: &lista
+      selector:
+        entity:
+          filter: { integration: lista_compras, domain: todo }
+    produto:
+      required: true
+      example: Batata doce
+      selector: { text: }
+    quantidade: &quantidade
+      example: 2
+      selector: { number: { min: 0.001, max: 9999, step: any, mode: box } }
+    unidade: &unidade
+      example: kg
+      selector: { select: { options: [un, kg, L, pct, cx, dz] } }
+    marca: &marca
+      example: Camil
+      selector: { text: }
+
+alterar_item:
+  fields:
+    lista:
+      <<: *lista
+      required: true
+    item:
+      required: true
+      example: "12"
+      selector: { text: }
+    produto:
+      selector: { text: }
+    quantidade: *quantidade
+    unidade: *unidade
+    marca: *marca
+
+criar_lista:
+  fields:
+    nome:
+      required: true
+      example: Semana
+      selector: { text: }
+
+consultar_compras:
+  fields:
+    de: { selector: { date: } }
+    ate: { selector: { date: } }
+    mercado: { selector: { text: } }
+    produto: { selector: { text: } }
+    limite: { default: 200, selector: { number: { min: 1, max: 1000, mode: box } } }
+    pagina: { default: 1, selector: { number: { min: 1, max: 1000000, mode: box } } }
+
+consultar_gastos:
+  fields:
+    mes: { example: "2026-12", selector: { text: } }

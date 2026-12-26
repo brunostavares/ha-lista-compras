@@ -1,0 +1,19 @@
+{
+  "entity": {
+    "sensor": {
+      "gasto_mercado": { "default": "mdi:store" },
+      "gasto_mes": { "default": "mdi:cash-register" },
+      "gasto_mes_anterior": { "default": "mdi:calendar-arrow-left" },
+      "ultima_compra": { "default": "mdi:receipt-text" },
+      "ultimo_aviso": { "default": "mdi:bell-ring" }
+    },
+    "todo": { "lista": { "default": "mdi:cart" } }
+  },
+  "services": {
+    "adicionar_item": { "service": "mdi:cart-plus" },
+    "alterar_item": { "service": "mdi:cart-arrow-up" },
+    "consultar_compras": { "service": "mdi:receipt-text" },
+    "consultar_gastos": { "service": "mdi:cash-register" },
+    "criar_lista": { "service": "mdi:playlist-plus" }
+  }
+}

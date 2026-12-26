@@ -1,0 +1,25 @@
+# Avisar no celular quando uma compra termina. Trocar notify.celular pela sua entidade.
+- alias: Compra finalizada
+  triggers:
+    - trigger: event
+      event_type: lista_compras_compra_finalizada
+  actions:
+    - action: notify.send_message
+      target:
+        entity_id: notify.celular
+      data:
+        message: >-
+          {{ trigger.event.data.mercado }}: {{ trigger.event.data.itens | count }} itens,
+          R$ {{ '%.2f' | format(trigger.event.data.total) }}
+
+# Pôr um item fixo na lista todo sábado.
+- alias: Café na lista
+  triggers:
+    - trigger: time
+      at: "08:00:00"
+      weekday: sat
+  actions:
+    - action: lista_compras.adicionar_item
+      data:
+        produto: Café em pó
+        quantidade: 1

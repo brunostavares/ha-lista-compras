@@ -1,0 +1,32 @@
+# Painel > Editar > Adicionar cartão > Manual. Trocar os mercados pelos seus.
+type: vertical-stack
+cards:
+  - type: entities
+    title: Gastos com mercado
+    entities:
+      - entity: sensor.lista_de_compras_gasto_do_mes
+        name: Mês atual
+      - entity: sensor.lista_de_compras_gasto_do_mes_anterior
+        name: Mês anterior
+      - entity: sensor.lista_de_compras_gasto_do_mes_em_extra
+        name: Extra neste mês
+  # O gráfico conta a partir da instalação e leva cerca de uma hora para mostrar o primeiro valor.
+  - type: statistics-graph
+    title: Gasto por mês
+    chart_type: bar
+    period: month
+    days_to_show: 365
+    stat_types: [change]
+    entities:
+      - sensor.lista_de_compras_gasto_do_mes
+  - type: markdown
+    title: Última compra
+    content: |
+      {% set c = 'sensor.lista_de_compras_ultima_compra' %}
+      **{{ state_attr(c, 'mercado') }}**, {{ state_attr(c, 'data') }}: R$ {{ '%.2f' | format(states(c) | float(0)) }}
+
+      | Produto | Marca | Qtd. | Total |
+      |---|---|--:|--:|
+      {% for i in state_attr(c, 'itens') or [] -%}
+      | {{ i.produto }} | {{ i.marca or '' }} | {{ i.quantidade }} {{ i.unidade }} | {{ '%.2f' | format(i.total) }} |
+      {% endfor %}
