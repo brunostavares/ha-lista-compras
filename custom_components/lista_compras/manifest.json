@@ -2,9 +2,19 @@
   "domain": "lista_compras",
   "name": "Lista de compras",
   "after_dependencies": ["lovelace"],
-  "codeowners": ["@brunostavares"],
+  "categories": [
+    "productivity_information.shopping_groceries"
+  ],
+  "codeowners": [
+    "@brunostavares"
+  ],
   "config_flow": true,
-  "dependencies": ["frontend", "http", "webhook", "websocket_api"],
+  "dependencies": [
+    "frontend",
+    "http",
+    "webhook",
+    "websocket_api"
+  ],
   "documentation": "https://github.com/brunostavares/ha-lista-compras",
   "integration_type": "service",
   "iot_class": "local_push",

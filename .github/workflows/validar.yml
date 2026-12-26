@@ -37,3 +37,5 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
+          # Só contam para entrar no catálogo do HACS. Como repositório personalizado, não fazem falta.
+          ignore: description topics license
