@@ -32,11 +32,9 @@ ruff check . && pytest -q
 
 ## GitHub e HACS
 
-Repositório: https://github.com/brunostavares/ha-lista-compras. O HACS só instala de repositório público; enquanto ele for privado,
-a instalação é por cópia da pasta. Para abrir ao HACS: tornar o repositório público, preencher descrição e tópicos
-(por exemplo `home-assistant`, `hacs`) e criar uma versão, como `v0.1.0`.
+Repositório público: https://github.com/brunostavares/ha-lista-compras. O HACS instala a partir das versões (releases) dele.
 
-Sem um arquivo `LICENSE`, outras pessoas podem ver o código de um repositório público, mas não têm permissão de reutilizá-lo.
+Sem um arquivo `LICENSE`, outras pessoas podem ver o código, mas não têm permissão de reutilizá-lo.
 
 ## Nova versão
 

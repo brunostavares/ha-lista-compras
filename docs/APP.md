@@ -1,6 +1,6 @@
 # O app
 
-App web próprio (Node e SQLite) com lista de compras em tempo real, modo comprar e histórico de preços. Tem repositório separado.
+App web próprio (Node e SQLite) com lista de compras em tempo real, modo comprar e histórico de preços. O código dele é mantido à parte, fora deste repositório.
 
 Esta integração usa a API `/api/v1` dele. O contrato completo está no arquivo `INTEGRACAO.md` do app. Em resumo:
 

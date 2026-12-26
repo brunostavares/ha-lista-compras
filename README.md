@@ -22,7 +22,8 @@ O app é o dono dos dados. Sem ele, esta integração não funciona.
 
 Requer Home Assistant 2026.10 ou mais novo e o app com a integração ligada (`CHAVE_INTEGRACAO` no `.env` dele).
 
-1. **Copiar os arquivos.** Pelo HACS: menu ⋮ > Repositórios personalizados > endereço deste repositório, tipo Integração.
+1. **Copiar os arquivos.** Pelo HACS (chamado Marketplace desde o HA 2026.11): menu ⋮ > Repositórios personalizados >
+   `https://github.com/brunostavares/ha-lista-compras`, tipo Integração. Depois, baixar "Lista de compras".
    À mão: copiar `custom_components/lista_compras` para `config/custom_components/`.
 2. **Reiniciar o HA.**
 3. **Conectar.** Configurações > Dispositivos e serviços > Adicionar integração > Lista de compras. Informar o endereço do app
