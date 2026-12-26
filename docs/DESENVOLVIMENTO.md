@@ -32,7 +32,8 @@ ruff check . && pytest -q
 
 ## GitHub e HACS
 
-Repositório público: https://github.com/brunostavares/ha-lista-compras. O HACS instala a partir das versões (releases) dele.
+Repositório público: https://github.com/brunostavares/ha-lista-compras. Enquanto não houver uma versão (release) publicada,
+o HACS instala o que está em `main`; depois da primeira, instala sempre a versão mais nova.
 
 Sem um arquivo `LICENSE`, outras pessoas podem ver o código, mas não têm permissão de reutilizá-lo.
 
