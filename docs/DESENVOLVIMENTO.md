@@ -39,4 +39,7 @@ Sem um arquivo `LICENSE`, outras pessoas podem ver o código, mas não têm perm
 
 ## Nova versão
 
-Subir `version` em `manifest.json` (é ela que faz os celulares baixarem o cartão novo), anotar no `CHANGELOG.md` e criar a versão no GitHub.
+Subir `version` em `manifest.json` anotar no `CHANGELOG.md` e criar a versão no GitHub.
+
+Depois de atualizar pelo HACS: se só o cartão mudou, basta recarregar a integração em Dispositivos e serviços. Se algum arquivo `.py` mudou,
+é preciso reiniciar o HA. O endereço do cartão muda com o conteúdo dele, então os celulares buscam o novo sozinhos.

@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import timedelta
 from unittest.mock import patch
 
+from homeassistant.components.frontend import DATA_EXTRA_MODULE_URL
 from homeassistant.const import STATE_UNAVAILABLE
 from homeassistant.core import Context, HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError, Unauthorized
@@ -220,6 +221,20 @@ async def test_marcados_sobrevivem_ao_reinicio(hass: HomeAssistant, entrada, app
         assert await hass.config_entries.async_reload(entrada.entry_id)
         await hass.async_block_till_done()
     assert [(i["summary"], i["status"]) for i in await itens(hass)] == [("Leite", "completed")]
+
+
+async def test_cartao_novo_vale_ao_recarregar(hass: HomeAssistant, entrada, app, tmp_path):
+    antes = {u for u in hass.data[DATA_EXTRA_MODULE_URL].urls if "lista-compras-card" in u}
+    novo = tmp_path / "cartao.js"
+    novo.write_text("// outro")
+    with (
+        patch("custom_components.lista_compras.ClienteLista", return_value=app),
+        patch("custom_components.lista_compras.CARTAO", novo),
+    ):
+        assert await hass.config_entries.async_reload(entrada.entry_id)
+    depois = {u for u in hass.data[DATA_EXTRA_MODULE_URL].urls if "lista-compras-card" in u}
+    assert len(antes) == len(depois) == 1
+    assert antes != depois
 
 
 async def test_diagnostico_sem_segredos(hass: HomeAssistant, entrada):

@@ -1,5 +1,10 @@
 # Mudanças
 
+## 0.1.2 (2026-12-26)
+
+- Título "Itens a comprar:" em destaque e um marcador à esquerda de cada item.
+- Atualização que só mexe no cartão passa a valer ao recarregar a integração, sem reiniciar o HA.
+
 ## 0.1.1 (2026-12-26)
 
 - O cartão não mostra mais a caixa de marcar e desmarcar. A opção `show_checkbox` traz de volta.

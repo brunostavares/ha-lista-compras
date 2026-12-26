@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+from hashlib import sha256
 from pathlib import Path
 
 from aiohttp import web
 from homeassistant.components import webhook
-from homeassistant.components.frontend import add_extra_js_url
+from homeassistant.components.frontend import add_extra_js_url, remove_extra_js_url
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.const import CONF_URL, CONF_WEBHOOK_ID
 from homeassistant.core import HomeAssistant
@@ -14,7 +15,6 @@ from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.storage import Store
 from homeassistant.helpers.typing import ConfigType
-from homeassistant.loader import async_get_integration
 
 from .api import ClienteLista
 from .const import (
@@ -32,6 +32,8 @@ from .websocket import registrar_comandos
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
+CARTAO = Path(__file__).parent / "frontend" / CARTAO_ARQUIVO
+
 EVENTOS = {
     "compra_finalizada": (EVENTO_COMPRA_FINALIZADA, "compra"),
     "compra_registrada": (EVENTO_COMPRA_REGISTRADA, "item"),
@@ -39,19 +41,28 @@ EVENTOS = {
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
-    """Registra ações, comandos da tela e o cartão, que valem para qualquer configuração."""
+    """Registra ações, comandos da tela e o arquivo do cartão, que valem para qualquer configuração."""
     registrar_acoes(hass)
     registrar_comandos(hass)
-    arquivo = Path(__file__).parent / "frontend" / CARTAO_ARQUIVO
-    await hass.http.async_register_static_paths([StaticPathConfig(CARTAO_URL, str(arquivo), True)])
-    # A versão no endereço faz o celular buscar o cartão novo depois de uma atualização.
-    versao = (await async_get_integration(hass, DOMAIN)).version
-    add_extra_js_url(hass, f"{CARTAO_URL}?v={versao}")
+    await hass.http.async_register_static_paths([StaticPathConfig(CARTAO_URL, str(CARTAO), True)])
     return True
+
+
+async def _publicar_cartao(hass: HomeAssistant) -> None:
+    """Põe o cartão nas telas. O endereço muda com o arquivo, para o celular não usar a cópia antiga."""
+    resumo = await hass.async_add_executor_job(lambda: sha256(CARTAO.read_bytes()).hexdigest()[:12])
+    url = f"{CARTAO_URL}?v={resumo}"
+    if (anterior := hass.data.get(DOMAIN)) == url:
+        return
+    if anterior:
+        remove_extra_js_url(hass, anterior)
+    add_extra_js_url(hass, url)
+    hass.data[DOMAIN] = url
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ListaConfigEntry) -> bool:
     """Conecta ao app e passa a receber os avisos dele."""
+    await _publicar_cartao(hass)
     cliente = ClienteLista(async_get_clientsession(hass), entry.data[CONF_URL], entry.data[CONF_CHAVE])
     coordinator = entry.runtime_data = ListaCoordinator(hass, entry, cliente)
     await coordinator.async_config_entry_first_refresh()

@@ -11,7 +11,7 @@ const TEXTOS = {
   pt: {
     nome: "Lista de compras",
     descricao: "Lista de compras com sugestões ao digitar, quantidade e marca",
-    adicionar_item: "Adicionar item", adicionar: "Adicionar", a_comprar: "Itens a comprar", concluidos: "Itens concluídos",
+    adicionar_item: "Adicionar item", adicionar: "Adicionar", a_comprar: "Itens a comprar:", concluidos: "Itens concluídos",
     vazia: "Nada para comprar.", limpar: "Limpar concluídos", limpar_pergunta: "Limpar os itens concluídos?",
     limpar_texto: "Eles deixam de aparecer aqui. As compras registradas no app não mudam.",
     quantidade: "Quantidade", unidade: "Unidade", marca: "Marca", opcional: "opcional", produto: "Produto", menos: "Diminuir", mais: "Aumentar",
@@ -25,7 +25,7 @@ const TEXTOS = {
   en: {
     nome: "Shopping list (Lista de compras)",
     descricao: "Shopping list with suggestions as you type, quantity and brand",
-    adicionar_item: "Add item", adicionar: "Add", a_comprar: "To buy", concluidos: "Completed items",
+    adicionar_item: "Add item", adicionar: "Add", a_comprar: "To buy:", concluidos: "Completed items",
     vazia: "Nothing to buy.", limpar: "Clear completed", limpar_pergunta: "Clear completed items?",
     limpar_texto: "They will no longer show here. Purchases recorded in the app don't change.",
     quantidade: "Quantity", unidade: "Unit", marca: "Brand", opcional: "optional", produto: "Product", menos: "Decrease", mais: "Increase",
@@ -111,6 +111,7 @@ const ESTILO = `
   .btn.perigo { color: var(--error-color); }
   .cabecalho { display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding: 8px 16px 0; }
   .cabecalho h2 { margin: 0; font-size: inherit; font-weight: 500; }
+  .cabecalho.destaque h2 { font-size: 20px; font-weight: 700; }
   .cabecalho button { width: 40px; height: 40px; display: grid; place-items: center; color: var(--secondary-text-color); }
   .divisor { height: 1px; margin: 8px 0; background: var(--divider-color); }
   .itens { list-style: none; margin: 0; padding: 0 0 8px; }
@@ -118,7 +119,9 @@ const ESTILO = `
   .marca-item { flex: none; display: grid; place-items: center; width: 44px; height: 48px; cursor: pointer; }
   .marca-item input { width: 20px; height: 20px; margin: 0; accent-color: var(--primary-color); cursor: inherit; }
   .texto { flex: 1; min-width: 0; min-height: 48px; padding: 6px 16px 6px 8px; text-align: left; }
-  .marca-item + .texto { padding-left: 4px; }
+  .marca-item + .texto, .ponto + .texto { padding-left: 4px; }
+  .ponto { flex: none; align-self: flex-start; width: 8px; height: 8px; margin: 13px 8px 0 10px; border-radius: 50%; background: var(--primary-color); }
+  .concluido .ponto { background: var(--secondary-text-color); }
   .texto span, .texto small { display: block; overflow-wrap: anywhere; }
   .texto small { color: var(--secondary-text-color); font-size: 14px; }
   .concluido .texto span { text-decoration: line-through; color: var(--secondary-text-color); }
@@ -308,7 +311,7 @@ class ListaComprasCard extends HTMLElement {
     const pendentes = this._itens.filter((i) => !i.concluido);
     const feitos = this._config.hide_completed ? [] : this._itens.filter((i) => i.concluido);
     this._corpo.replaceChildren(
-      pendentes.length ? h("div", { className: "cabecalho" }, h("h2", { textContent: t.a_comprar })) : h("p", { className: "recado", textContent: t.vazia }),
+      pendentes.length ? h("div", { className: "cabecalho destaque" }, h("h2", { textContent: t.a_comprar })) : h("p", { className: "recado", textContent: t.vazia }),
       h("ul", { className: "itens" }, pendentes.map((i) => this._linha(i))),
       ...(feitos.length ? [
         h("div", { className: "divisor" }),
@@ -331,7 +334,7 @@ class ListaComprasCard extends HTMLElement {
       h("span", { textContent: i.produto }), h("small", { textContent: partes.join(" · ") }));
     if (caixa) caixa.dataset.foco = `c${i.uid}`;
     texto.dataset.foco = `t${i.uid}`;
-    return h("li", { className: i.concluido ? "concluido" : "" }, caixa && h("label", { className: "marca-item" }, caixa), texto);
+    return h("li", { className: i.concluido ? "concluido" : "" }, caixa ? h("label", { className: "marca-item" }, caixa) : h("span", { className: "ponto" }), texto);
   }
 
   // ---------- adicionar com sugestões ----------
