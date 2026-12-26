@@ -30,24 +30,13 @@ ruff check . && pytest -q
 `tests/conftest.py` tem um app falso com os mesmos formatos da API. No GitHub, `validar.yml` roda os testes e as validações oficiais do HA
 (hassfest) e do HACS.
 
-## Publicar no GitHub
+## GitHub e HACS
 
-1. Criar um repositório vazio chamado `ha-lista-compras`. O HACS só instala de repositório público; privado serve para guardar o código e instalar à mão.
-2. Trocar `SEU_USUARIO` pelo usuário do GitHub em `manifest.json`:
+Repositório: https://github.com/brunostavares/ha-lista-compras. O HACS só instala de repositório público; enquanto ele for privado,
+a instalação é por cópia da pasta. Para abrir ao HACS: tornar o repositório público, preencher descrição e tópicos
+(por exemplo `home-assistant`, `hacs`) e criar uma versão, como `v0.1.0`.
 
-   ```bash
-   sed -i 's/SEU_USUARIO/usuario-real/g' custom_components/lista_compras/manifest.json
-   git commit -am "Endereço do repositório"
-   ```
-3. Enviar:
-
-   ```bash
-   git remote add origin https://github.com/usuario-real/ha-lista-compras.git
-   git push -u origin main
-   ```
-4. No GitHub, preencher a descrição e os tópicos (por exemplo `home-assistant`, `hacs`), que a validação do HACS exige, e criar a versão `v0.1.0`.
-
-Sem um arquivo `LICENSE`, outras pessoas podem ver o código, mas não têm permissão de reutilizá-lo.
+Sem um arquivo `LICENSE`, outras pessoas podem ver o código de um repositório público, mas não têm permissão de reutilizá-lo.
 
 ## Nova versão
 
