@@ -14,7 +14,7 @@ se digita, quantidade, unidade, marca, várias listas e os gastos do mês.
 
 | Item | Para que serve |
 |---|---|
-| Cartão **Lista de compras** | Trocar de lista, criar lista, adicionar com sugestões e último preço pago, alterar, marcar e limpar |
+| Cartão **Lista de compras** | Trocar de lista, criar lista, adicionar com sugestões e último preço pago, alterar, remover e, se quiser, marcar |
 | Uma lista de tarefas por lista aberta | Aparece em "Listas de tarefas", na voz (Assist) e em automações. Some quando a lista é concluída no app |
 | **Gasto do mês**, **do mês anterior** e **por mercado** | Sensores em reais, com estatísticas de longo prazo para gráficos |
 | **Última compra** | Total, data, mercado e itens |
@@ -45,12 +45,14 @@ title: Compras            # opcional
 entity: todo.lista_de_compras_semana   # opcional: fixa uma lista. Vazio mostra todas, com "Nova lista"
 hide_completed: false     # opcional
 hide_create: false        # opcional
+show_checkbox: false      # opcional: caixa para marcar e desmarcar itens
 ```
 
 Tudo isso também se configura pela tela.
 
 ## Comportamentos que vale conhecer
 
+- **O cartão não tem caixa de marcar**, a não ser com `show_checkbox: true`. A lista de tarefas nativa sempre tem.
 - **Marcar tira o item da lista do app.** Quem estiver no mercado deixa de vê-lo. No HA ele continua em "concluídos" e, se desmarcado,
   volta para o app.
 - **Marcar não registra gasto.** Preço e mercado só entram pelo modo comprar do app.

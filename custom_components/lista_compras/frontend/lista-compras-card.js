@@ -20,7 +20,7 @@ const TEXTOS = {
     sem_listas: "Nenhuma lista aberta. Crie a primeira.", sem_entidade: "Esta lista foi concluída ou não existe mais.",
     indisponivel: "O app da lista de compras não está respondendo.", comprado: "comprado", qtd_invalida: "Informe uma quantidade válida.",
     c_entity: "Lista", c_entity_ajuda: "Vazio mostra todas as listas abertas, com botão para criar outra.", c_title: "Título",
-    c_hide_completed: "Esconder os concluídos", c_hide_create: "Esconder o campo de adicionar",
+    c_hide_completed: "Esconder os concluídos", c_hide_create: "Esconder o campo de adicionar", c_show_checkbox: "Permitir marcar e desmarcar itens",
   },
   en: {
     nome: "Shopping list (Lista de compras)",
@@ -34,7 +34,7 @@ const TEXTOS = {
     sem_listas: "No open lists. Create the first one.", sem_entidade: "This list was completed or no longer exists.",
     indisponivel: "The shopping list app is not responding.", comprado: "bought", qtd_invalida: "Enter a valid quantity.",
     c_entity: "List", c_entity_ajuda: "Leave empty to show every open list and a button to create one.", c_title: "Title",
-    c_hide_completed: "Hide completed items", c_hide_create: "Hide the add field",
+    c_hide_completed: "Hide completed items", c_hide_create: "Hide the add field", c_show_checkbox: "Allow checking and unchecking items",
   },
 };
 const textos = (idioma) => TEXTOS[(idioma || navigator.language || "").toLowerCase().startsWith("pt") ? "pt" : "en"];
@@ -117,7 +117,8 @@ const ESTILO = `
   .itens li { display: flex; align-items: center; padding-left: 8px; }
   .marca-item { flex: none; display: grid; place-items: center; width: 44px; height: 48px; cursor: pointer; }
   .marca-item input { width: 20px; height: 20px; margin: 0; accent-color: var(--primary-color); cursor: inherit; }
-  .texto { flex: 1; min-width: 0; min-height: 48px; padding: 6px 16px 6px 4px; text-align: left; }
+  .texto { flex: 1; min-width: 0; min-height: 48px; padding: 6px 16px 6px 8px; text-align: left; }
+  .marca-item + .texto { padding-left: 4px; }
   .texto span, .texto small { display: block; overflow-wrap: anywhere; }
   .texto small { color: var(--secondary-text-color); font-size: 14px; }
   .concluido .texto span { text-decoration: line-through; color: var(--secondary-text-color); }
@@ -149,6 +150,7 @@ class ListaComprasCard extends HTMLElement {
         { name: "entity", selector: { entity: { filter: { integration: DOMINIO, domain: "todo" } } } },
         { name: "hide_completed", selector: { boolean: {} } },
         { name: "hide_create", selector: { boolean: {} } },
+        { name: "show_checkbox", selector: { boolean: {} } },
       ],
       computeLabel: (campo) => t[`c_${campo.name}`],
       computeHelper: (campo) => t[`c_${campo.name}_ajuda`],
@@ -320,15 +322,16 @@ class ListaComprasCard extends HTMLElement {
 
   _linha(i) {
     const partes = [`${this._numero(i.quantidade)} ${i.unidade}`, i.marca, i.comprado && this._t.comprado].filter(Boolean);
-    const caixa = h("input", {
+    // Marcar é opcional: tira o item da lista de quem está no mercado.
+    const caixa = this._config.show_checkbox && h("input", {
       type: "checkbox", checked: i.concluido, disabled: i.comprado || this._ocupados.has(i.uid), "aria-label": i.produto,
       onchange: () => this._alternar(i),
     });
     const texto = h("button", { type: "button", className: "texto", disabled: i.concluido, onclick: () => this._abrirEdicao(i) },
       h("span", { textContent: i.produto }), h("small", { textContent: partes.join(" · ") }));
-    caixa.dataset.foco = `c${i.uid}`;
+    if (caixa) caixa.dataset.foco = `c${i.uid}`;
     texto.dataset.foco = `t${i.uid}`;
-    return h("li", { className: i.concluido ? "concluido" : "" }, h("label", { className: "marca-item" }, caixa), texto);
+    return h("li", { className: i.concluido ? "concluido" : "" }, caixa && h("label", { className: "marca-item" }, caixa), texto);
   }
 
   // ---------- adicionar com sugestões ----------

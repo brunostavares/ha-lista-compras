@@ -1,5 +1,9 @@
 # Mudanças
 
+## 0.1.1 (2026-12-26)
+
+- O cartão não mostra mais a caixa de marcar e desmarcar. A opção `show_checkbox` traz de volta.
+
 ## 0.1.0 (2026-12-26)
 
 - Listas do app como listas de tarefas do HA.
