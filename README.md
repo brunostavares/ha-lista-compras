@@ -1,12 +1,14 @@
 # Lista de compras para Home Assistant
 
+> [!IMPORTANT]
+> Esta integração só funciona com o app Lista de compras, que é próprio e não está publicado. Sem ele, dá para instalar, mas não para configurar.
+> O app é o dono dos dados; o Home Assistant mostra e altera o que está nele.
+
 Integração do app próprio [Lista de compras](docs/APP.md) com o Home Assistant (HA). Funciona como a
 [Shopping List oficial](https://www.home-assistant.io/integrations/shopping_list/), com sugestões do cadastro enquanto
 se digita, quantidade, unidade, marca, várias listas e os gastos do mês.
 
 ![Cartão no celular](docs/imagens/cartao.png)
-
-O app é o dono dos dados. Sem ele, esta integração não funciona.
 
 ## O que aparece no HA
 
